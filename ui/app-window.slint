@@ -6,8 +6,8 @@ import { MessageBox } from "./components/message_box.slint";
 import { Voronoi } from "./pages/voronoi.slint";
 import { BomCalculator, BomRow } from "./pages/bom_caluclator.slint";
 import { OfertaPage } from "./pages/oferta.slint";
-import { Backend, OfertaState, OfertaItem } from "./globals.slint";
-export { Backend, OfertaState, OfertaItem }
+import { Backend, OfertaState, OfertaItem, VoronoiState } from "./globals.slint";
+export { Backend, OfertaState, OfertaItem, VoronoiState }
 export struct PrinterItem {
     name: string,
     is_selected: bool,
@@ -66,10 +66,6 @@ export component AppWindow inherits Window {
     in-out property <bool> printing: false;
     //                  ###
 
-    //Voronoi
-    in-out property <[string]> voronoi-cells;
-    //                  ###
-
     //BOM Calculator
     in-out property <[BomRow]> bom-rows;
     in-out property <string> bom-loaded-file-name;
@@ -84,8 +80,6 @@ export component AppWindow inherits Window {
     callback trigger-backend-message(int, string);
     callback select-printer(string);
     callback open-file-dialog(string);
-    callback calculate-voronoi(string, string, float, float, float);
-    callback export-dxf(string, string, float, float, float);
     callback upload-bom-spreadsheet();
     callback open-directory();
 
@@ -232,15 +226,8 @@ export component AppWindow inherits Window {
                     root.calculate-force(mass, mass_unit, export_unit, area, area_unit);
                 }
             }
-            if(side-bar.current-item == 3): Voronoi {
-                voronoi-cells <=> root.voronoi-cells;
-                submit-voronoi(width, height, seed, space, min_edge) => {
-                    root.calculate-voronoi(width, height, seed, space, min_edge);
-                }
-                request-export-dxf(w, h, seed, space, min-edge) => {
-                    root.export-dxf(w, h, seed, space, min-edge);
-                }
-            }
+            // State and callbacks live in the VoronoiState global.
+            if(side-bar.current-item == 3): Voronoi { }
             if(side-bar.current-item == 4): BomCalculator {
                 bom-rows <=> root.bom-rows;
                 loaded-file-name <=> root.bom-loaded-file-name;

@@ -62,10 +62,20 @@ Solves for force, pressure or area from the other two values, with unit conversi
 
 Generates a Voronoi pattern for decorative or lightening cut-outs.
 
-1. Set the pattern parameters and check the preview.
+1. Enter the sheet width and height and adjust the pattern. The preview keeps the sheet's proportions.
 2. Click **Export DXF** and choose where to save it.
 
-The file is a plain **DXF R12 (ASCII)**. It opens in Inventor, Fusion 360, AutoCAD and most laser/plasma CAM software.
+| Parameter | Meaning |
+|---|---|
+| Cell size (mm) | Approximate distance between the centres of neighbouring cells. Sets the density. |
+| Space between cells (mm) | Width of every bridge between two holes. |
+| Margin (mm) | Solid border between the sheet edge and the holes. |
+| Corner radius (mm) | Rounded hole corners, written as real arcs. 0 keeps them sharp. |
+| Min hole width (mm) | Holes narrower than this are left out (no slivers). |
+| Regularity | 0 = raw random cells, higher = more even. |
+| Seed | Another layout with the same density. |
+
+The file is a plain **DXF R12 (ASCII)** in millimetres (`$INSUNITS = 4`), with the origin in the bottom-left corner of the sheet. Holes are on layer `VORONOI`; the optional sheet outline is on layer `CONTUR`. It opens in Inventor, Fusion 360, AutoCAD and most laser/plasma CAM software. If an importer still asks for units, choose millimetres.
 
 ![Voronoi Generator](README_IMGs/voronoi_generator.png)
 

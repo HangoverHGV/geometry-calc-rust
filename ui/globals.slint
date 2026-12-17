@@ -77,3 +77,35 @@ export global OfertaState {
     callback save-json();
     callback generate-pdf();
 }
+
+// ---------------------------------------------------------------------
+//  Voronoi generator
+//
+//  The form lives in a global so the parameters and the preview survive
+//  switching tabs. Lengths are in mm, kept as typed ("2,5" works) and
+//  parsed in Rust.
+// ---------------------------------------------------------------------
+export global VoronoiState {
+    // Parameters
+    in-out property <string> sheet-width;
+    in-out property <string> sheet-height;
+    in-out property <string> cell-size: "50";
+    in-out property <string> space: "5";
+    in-out property <string> margin: "20";
+    in-out property <string> corner-radius: "3";
+    in-out property <string> min-hole: "10";
+    in-out property <float> relax: 2;
+    in-out property <float> seed: 1;
+    in-out property <bool> include-outline: false;
+
+    // Filled in by Rust. preview-width/-height are the parsed sheet size in
+    // mm, 0 when the form can't be read.
+    in-out property <float> preview-width: 0;
+    in-out property <float> preview-height: 0;
+    in-out property <string> preview-path;
+    in-out property <int> hole-count: 0;
+    in-out property <string> summary;
+
+    callback recalculate();
+    callback export-dxf();
+}
